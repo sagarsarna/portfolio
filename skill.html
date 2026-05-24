@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css"
+    integrity="sha384-dpuaG1suU0eT09tx5plTaGMLBsfDLzUCCUXOY2j/LSvXYuG6Bqs43ALlhIqAJVRb" crossorigin="anonymous" />
+
+  <!-- Boxicons -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Swiper (for Certificates slider) -->
+  <link href="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.css" rel="stylesheet" />
+
+  <!-- Your main styles -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/skill.css" />
+
+  <title>Service – Skills | Sagar Sarna</title>
+
+  <style>
+    /* ---------- EXTRA STYLES JUST FOR SKILL PAGE ---------- */
+
+    /* reuse same font and background */
+    body {
+      background: #2a293e;
+    }
+
+    /* Skills grid (same feel as Services on index) */
+    .skills-section {
+      padding: 4rem 9%;
+    }
+
+    /* Grid for the skill cards */
+    .skill .service-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      /* a bit tighter */
+    }
+
+    /* Single card – smaller and not so tall */
+    .skill .service-content {
+      max-width: 340px;
+      /* reduce width */
+      min-height: 220px;
+      /* reduce height */
+      padding: 24px 24px 20px;
+      /* a bit less padding */
+      margin-inline: auto;
+      /* center each card in its grid cell */
+    }
+
+
+    .section-title {
+      text-align: left;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2::before,
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      height: 4px;
+      background-color: aqua;
+      border-radius: 999px;
+    }
+
+    .section-title h2::before {
+      width: 60px;
+    }
+
+    .section-title h2::after {
+      width: 30px;
+      bottom: -15px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* Service cards already styled in style.css (.service-content, .bds, etc.)
+         We just tweak spacing so they look nice on this page too.  */
+    .skills-grid .service-content {
+      min-height: 170px;
+    }
+
+    /* ================= Certificates slider ================= */
+/* ===== Certificates slider ===== */
+.certificates {
+  padding: 60px 0 40px;
+}
+
+.certificate-slider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
+.certificate-visual {
+  flex: 1 1 auto;
+  max-width: 640px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.certificate-image {
+  flex: 1 1 auto;
+  max-width: 640px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #0f172a; /* dark background looks good */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.certificate-image{
+  width: 100%;
+  height: 340px;       /* keep big preview */
+  object-fit: contain; /* ✅ show full certificate */
+  display: block;
+  background: #0f172a;
+}
+
+/* Arrows OUTSIDE the image (left & right of it) */
+.cert-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #00f5ff;
+  background: #111827;
+  color: #00f5ff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.cert-arrow i {
+  font-size: 24px;
+}
+
+.cert-arrow:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.6);
+  background: #0b1724;
+}
+
+/* Text under the image */
+.certificate-text {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.certificate-title {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-left: 65px;
+}
+
+.certificate-desc {
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 8px;
+  margin-left: 65px;
+}
+
+.certificate-meta {
+  font-size: 14px;
+  color: #8fdcff;
+  margin-left: 65px;
+}
+
+/* Dots */
+.certificate-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.certificate-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: #4b5563;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.certificate-dot.is-active {
+  background: #00f5ff;
+  transform: scale(1.2);
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .certificate-slider {
+    gap: 0.75rem;
+  }
+
+  .certificate-image {
+    height: 260px;
+  }
+
+  .cert-arrow {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR (same as other pages, Service active) -->
+  <nav class="navbar navbar_o navbar-expand-lg">
+    <div class="container-fluid">
+      <nav class="navbar">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">
+            <span class="company-name">Portfolio</span>
+          </a>
+        </div>
+      </nav>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 nav-links">
+          <li class="nav-item">
+            <a class="nav-icon" style="--i:1" href="index.html"><i class="bx bbb bxs-home"></i>Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-icon" style="--i:2" href="about.html"><i class="bx bbb bxs-id-card"></i>About Us</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-icon" style="--i:3" href="contact.php"><i class="bx bbb bxs-contact"></i>Contact</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-icon active" style="--i:4" href="skill.html"><i class="bx bbb bx-user-pin"></i>Service</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-icon" style="--i:5" href="portfolio.html"><i class="bx bbb bxs-report"></i>Portfolio</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- SKILLS (6 cards, same style / behaviour as Services on index.html) -->
+  <section class="skills-section">
+    <div class="row">
+      <div class="section-title">
+        <h2>My Skill</h2>
+      </div>
+    </div>
+
+    <div class="skills-grid">
+      <!-- 1 -->
+      <div class="service-content">
+        <i class="bx bx-code-alt bds"></i>
+        <h3 class="service-title">Full Stack Developer</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+
+      <!-- 2 -->
+      <div class="service-content">
+        <i class="bx bx-devices bds"></i>
+        <h3 class="service-title">Different frameworks</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+
+      <!-- 3 -->
+      <div class="service-content">
+        <i class="bx bx-paint-roll bds"></i>
+        <h3 class="service-title">C++ & Python Programmer</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+
+      <!-- 4 -->
+      <div class="service-content">
+        <i class="bx bx-data bds"></i>
+        <h3 class="service-title">Backend & Database Knowledge</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+
+      <!-- 5 -->
+      <div class="service-content">
+        <i class="bx bx-brain bds"></i>
+        <h3 class="service-title">Automation & Google Script</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+
+      <!-- 6 -->
+      <div class="service-content">
+        <i class="bx bx-images bds"></i>
+        <h3 class="service-title">Graphic Design Basics</h3>
+        <span class="service-button">
+          View More <i class="bx bx-right-arrow-alt service-button-icon"></i>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILL MODALS (6, same order as buttons above) -->
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">Full Stack Development</h3>
+      <p class="service-modal-description">
+        Building clean ,responsive and interactive interfaces using HTML, CSS and JavaScript and Backend
+        and modern libraries.
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+            Build responsive and user-friendly websites using front-end and back-end technologies.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Develop and maintain web applications with clean, structured, and reusable code.
+          </p>
+        </li>
+         <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+          Work on automation and custom features to improve efficiency and user experience.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">Frameworks</h3>
+      <p class="service-modal-description">
+       I work with various modern frameworks to build responsive, customizable, and efficient web experiences.
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+            Experienced in using Bootstrap, WordPress and Tailwind CSS to build responsive, mobile-first website layouts.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           knowledge in Tailwind CSS for crafting modern, utility-based UI designs.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+         Proficient in WordPress for creating dynamic and easily manageable websites.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">C++ & Python Programmer</h3>
+      <p class="service-modal-description">
+        I have strong programming skills in C, C++, and Python, allowing me to build efficient logic, real projects, and practical solutions.
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Develop efficient and structured programs using C/C++, focusing on problem-solving and clean logic.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+          Build console-based applications and mini-projects that strengthen core programming concepts. example Mini Quiz Game Project (link project page). 
+          </p>
+        </li>
+         <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+         Use Python to simplify workflows and build small tools that improve productivity.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">Backend & Database Knowledge</h3>
+      <p class="service-modal-description">
+       Capable of developing backend logic that handles user requests, processes data, and delivers secure, efficient website functionality.
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+          Skilled in connecting databases with backend systems using JavaScript and PHP, including hands-on experience with MariaDB for storing and managing website data.
+          </p>
+        </li>
+         <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+         Work with databases like MariaDB (SQL) and have basic knowledge of MongoDB (NoSQL).
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+            Connect websites to databases using JavaScript, PHP, and MariaDB to store and manage data.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">Automation & Google Script</h3>
+      <p class="service-modal-description">
+      I use Google Apps Script to automate workflows, connect data, and create smart systems across Google Workspace
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+            Use Google Apps Script as a backend tool to automate workflows, ensuring data is processed, updated, and stored efficiently in connected databases.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Develop automation programs that reduce manual work by handling repetitive tasks, improving speed, accuracy, and overall productivity.
+          </p>
+        </li>
+            <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Customize and integrate Google apps—such as Sheets, Docs, Slides, and Forms—to create dynamic, automated systems tailored to specific requirements.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="service-modal">
+    <div class="service-modal-content">
+      <i class="bx bx-x service-modal-close"></i>
+      <h3 class="service-modal-title">Graphic Design Basics</h3>
+      <p class="service-modal-description">
+      I create visually appealing designs using a mix of professional and modern tools to deliver creative, high-quality visuals
+      </p>
+      <ul class="service-modal-services grid">
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Use Adobe InDesign to design structured layouts such as brochures, posters, and print-ready documents.
+          </p>
+        </li>
+        <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Create modern, clean, and visually appealing designs using Canva for quick, efficient, and creative content production.
+          </p>
+        </li>
+         <li class="service-modal-service">
+          <i class="bx bxs-right-arrow service-modal-icon"></i>
+          <p class="service-modal-info">
+           Skilled in Adobe Illustrator and Photoshop for creating high-quality graphics, logos, and visual content with professional precision.
+          </p>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CERTIFICATES SHOWCASE -->
+  <!-- CERTIFICATES -->
+ <!-- ================= CERTIFICATES ================= -->
+<section class="certificates" id="certificates">
+  <h2 class="section-title" style="text-align:center;margin-bottom:32px;">
+    Certificates
+  </h2>
+
+  <div class="certificate-slider" data-cert-slider>
+    <!-- Arrows OUTSIDE the image -->
+    <button class="cert-arrow cert-arrow-prev" type="button" data-cert-prev>
+      <i class='bx bx-chevron-left'></i>
+    </button>
+
+    <div class="certificate-visual">
+      <img
+        src="image/certificate/website building mastery certificate.jpeg"
+        alt="Certificate preview"
+        class="certificate-image"
+        data-cert-image
+      />
+    </div>
+
+    <button class="cert-arrow cert-arrow-next" type="button" data-cert-next>
+      <i class='bx bx-chevron-right'></i>
+    </button>
+  </div>
+
+  <div class="certificate-text" data-cert-text>
+    <h3 class="certificate-title" data-cert-title>HTML &amp; CSS Essentials</h3>
+    <p class="certificate-desc" data-cert-desc>
+      Completed a structured course covering semantic HTML, modern CSS, Flexbox and Grid layout.
+    </p>
+    <p class="certificate-meta" data-cert-meta>
+      Provider – XYZ Academy · 2023
+    </p>
+  </div>
+
+  <div class="certificate-dots" data-cert-dots></div>
+</section>
+
+  <!-- FOOTER (short, you can reuse full one from index.html if you like) -->
+  <footer>
+        <div class="footer-content">
+            <div class="footer-center">
+                <h2 align="left">Sagar Sarna</h2>
+                <p align="left">Full Stack Developer</p>
+
+                <div class="social-links">
+                    <a href="https://www.facebook.com/share/1BcCohiZgb/" target="_blank" class="social-icon">
+                        <i class="bx bxl-facebook-circle"></i>
+                    </a>
+                    <a href="https://www.linkedin.com/in/sagar-sarna-94381127a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+                        target="_blank" class="social-icon">
+                        <i class="bx bxl-linkedin-square"></i>
+                    </a>
+                    <a href="https://www.instagram.com/the_coder.journey" target="_blank" class="social-icon">
+                        <i class="bx bxl-instagram-alt"></i>
+                    </a>
+                </div>
+            </div>
+
+            <nav class="footer-nav">
+                <ul>
+                    <hr color="white">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.php">Contact</a></li>
+                    <li><a href="skill.html">Skill</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                </ul>
+            </nav>
+        </div>
+    </footer>
+
+  <!-- <script>
+const modalViews = document.querySelectorAll('.service-modal'),
+            modalbtns = document.querySelectorAll('.service-button'),
+            modalCloses = document.querySelectorAll('.service-modal-close');
+
+        let modal = function (modalclick) {
+            //     // First, remove the 'active-modal' class from all modals
+            //     modalViews.forEach(modalView => {
+            //          modalView.classList.remove('active-modal');
+            //   });
+
+            //     // Then, add the 'active-modal' class to the clicked modal
+            modalViews[modalclick].classList.add('activee-modal');
+        };
+
+        modalbtns.forEach((modelbtn, i) => {
+            modelbtn.addEventListener('click', () => {
+                modal(i);
+            });
+        });
+
+        // // Close modal functionality
+        modalCloses.forEach((modalClose) => {
+            modalClose.addEventListener('click', () => {
+                modalViews.forEach((modalView) => {
+                    modalView.classList.remove('activee-modal');
+                });
+            });
+        });
+
+
+
+   document.addEventListener('DOMContentLoaded', function () {
+  const slider = document.querySelector('[data-cert-slider]');
+  if (!slider) return; // only runs on skill.html
+
+  const imgEl   = slider.querySelector('[data-cert-image]');
+  const titleEl = document.querySelector('[data-cert-title]');
+  const descEl  = document.querySelector('[data-cert-desc]');
+  const metaEl  = document.querySelector('[data-cert-meta]');
+  const prevBtn = document.querySelector('[data-cert-prev]');
+  const nextBtn = document.querySelector('[data-cert-next]');
+  const dotsWrap = document.querySelector('[data-cert-dots]');
+
+  // ---- Your certificates data (edit paths + text as you like) ----
+  const certificates = [
+    {
+      image: 'image/certificate/website building mastery certificate.jpg',
+      title: 'Website building mastery',
+      desc: 'Completed a internship on website building by Pantech Solutions.',
+      meta: 'Provider – Pantech Solutions · 2024'
+    },
+    {
+      image: 'image/certificate/Nignx web Server on cloud.jpg',
+      title: 'Nignx web Server on cloud',
+      desc: 'Attending the webinar on "Nignx web server on cloud" by NIELIT Delhi.',
+      meta: 'Provider – NEILIT Delhi · 2023'
+    },
+    {
+      image: 'image/certificate/grphic designing.jpeg',
+      title: 'Graphic desgning Course',
+      desc: 'Complete the Graphic desgining Diplomia course by Indian Insitiute of Computer Science.',
+      meta: 'Provider – IICS (Nangloi) · 2025'
+    },
+    {
+      image: 'image/certificate/Chatgpt Masterclass.jpg',
+      title: 'Chatgpt Masterclass',
+      desc: 'Complete the 1 month Chatgpt MasterClass Intership Course by Pantech Solutions.',
+      meta: 'Provider – Pantech Solutions · 2024'
+    },
+    {
+      image: 'image/certificate/cloud computing course completion certificate.jpg',
+      title: 'Cloud Computing Course',
+      desc: 'Complete the Cloud Computing Course by NEILIT Delhi.',
+      meta: 'Provider – Online Course · 2023'
+    },
+    {
+      image: 'image/certificate/Course Assessment Certificate_Bronze_page-0001.jpg',
+      title: 'Cloud Computing Completion Course',
+      desc: 'Complete CLoud computing course and clear the Qualifcate Test conducted by NASSCOM.',
+      meta: 'Provider – NASSCOM (AWS) · 2023'
+    },
+  ];
+  // ---------------------------------------------------------------
+
+  let current = 0;
+
+  // build dots
+  dotsWrap.innerHTML = '';
+  certificates.forEach((_, index) => {
+    const dot = document.createElement('button');
+    dot.className = 'certificate-dot' + (index === 0 ? ' is-active' : '');
+    dot.type = 'button';
+    dot.addEventListener('click', () => {
+      current = index;
+      render();
+    });
+    dotsWrap.appendChild(dot);
+  });
+
+  const dots = dotsWrap.querySelectorAll('.certificate-dot');
+
+  function render() {
+    const cert = certificates[current];
+    imgEl.src = cert.image;
+    imgEl.alt = cert.title;
+    titleEl.textContent = cert.title;
+    descEl.textContent = cert.desc;
+    metaEl.textContent = cert.meta;
+
+    dots.forEach((d, i) =>
+      d.classList.toggle('is-active', i === current)
+    );
+  }
+
+  function goPrev() {
+    current = (current - 1 + certificates.length) % certificates.length;
+    render();
+  }
+
+  function goNext() {
+    current = (current + 1) % certificates.length;
+    render();
+  }
+
+  prevBtn.addEventListener('click', goPrev);
+  nextBtn.addEventListener('click', goNext);
+
+  // initial state
+  render();
+});
+
+  </script> -->
+
+  <script>
+/* ===========================
+   FINAL SCRIPT (skill.html)
+   - Skills "View More" opens correct modal
+   - Close modal works
+   - Certificates slider (full image in frame)
+   =========================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  /* ============ 1) SKILL MODALS ============ */
+  const modalViews  = document.querySelectorAll(".service-modal");
+  const modalBtns   = document.querySelectorAll(".service-button");
+  const modalCloses = document.querySelectorAll(".service-modal-close");
+
+  function openServiceModal(index){
+    // close all first
+    modalViews.forEach(m => m.classList.remove("activee-modal"));
+    // open selected
+    if (modalViews[index]) modalViews[index].classList.add("activee-modal");
+  }
+
+  modalBtns.forEach((btn, i) => {
+    btn.addEventListener("click", () => openServiceModal(i));
+  });
+
+  modalCloses.forEach((closeBtn) => {
+    closeBtn.addEventListener("click", () => {
+      modalViews.forEach(m => m.classList.remove("activee-modal"));
+    });
+  });
+
+  // close if click outside content
+  modalViews.forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("activee-modal");
+    });
+  });
+
+  // ESC close
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      modalViews.forEach(m => m.classList.remove("activee-modal"));
+    }
+  });
+
+
+  /* ============ 2) CERTIFICATES SLIDER ============ */
+  const slider = document.querySelector("[data-cert-slider]");
+  if (!slider) return; // only run if certificates section exists
+
+  const imgEl    = slider.querySelector("[data-cert-image]");
+  const titleEl  = document.querySelector("[data-cert-title]");
+  const descEl   = document.querySelector("[data-cert-desc]");
+  const metaEl   = document.querySelector("[data-cert-meta]");
+  const prevBtn  = document.querySelector("[data-cert-prev]");
+  const nextBtn  = document.querySelector("[data-cert-next]");
+  const dotsWrap = document.querySelector("[data-cert-dots]");
+
+  // ✅ IMPORTANT: these paths must match EXACT your file names (jpg/jpeg/png + spaces)
+  const certificates = [
+    {
+      image: "image/certificate/website building mastery certificate.jpg",
+      title: "Website building mastery",
+      desc: "Completed a internship on website building by Pantech Solutions.",
+      meta: "Provider – Pantech Solutions · 2024"
+    },
+    {
+      image: "image/certificate/Nignx web Server on cloud.jpg",
+      title: "Nignx web Server on cloud",
+      desc: 'Attended webinar on "Nignx web server on cloud" by NIELIT Delhi.',
+      meta: "Provider – NIELIT Delhi · 2023"
+    },
+    {
+      image: "image/certificate/grphic designing.jpeg",
+      title: "Graphic designing Course",
+      desc: "Completed the Graphic designing Diploma course by Indian Institute of Computer Science.",
+      meta: "Provider – IICS (Nangloi) · 2025"
+    },
+    {
+      image: "image/certificate/Chatgpt Masterclass.jpg",
+      title: "Chatgpt Masterclass",
+      desc: "Completed the 1 month Chatgpt MasterClass Internship Course by Pantech Solutions.",
+      meta: "Provider – Pantech Solutions · 2024"
+    },
+    {
+      image: "image/certificate/cloud computing course completion certificate.jpg",
+      title: "Cloud Computing Course",
+      desc: "Completed the Cloud Computing Course by NIELIT Delhi.",
+      meta: "Provider – Online Course · 2023"
+    },
+    {
+      image: "image/certificate/Course Assessment Certificate_Bronze_page-0001.jpg",
+      title: "Cloud Computing Completion Course",
+      desc: "Completed cloud computing course and cleared the qualification test conducted by NASSCOM.",
+      meta: "Provider – NASSCOM (AWS) · 2023"
+    }
+  ];
+
+  let current = 0;
+
+  function setText(el, val){ if (el) el.textContent = val; }
+
+  function render(){
+    const cert = certificates[current];
+
+    if (imgEl) {
+      imgEl.src = cert.image;
+      imgEl.alt = cert.title;
+
+      // debug if image path is wrong
+      imgEl.onerror = () => console.error("Image not found:", cert.image);
+    }
+
+    setText(titleEl, cert.title);
+    setText(descEl, cert.desc);
+    setText(metaEl, cert.meta);
+
+    if (dotsWrap) {
+      [...dotsWrap.children].forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === current);
+      });
+    }
+  }
+
+  function goPrev(){
+    current = (current - 1 + certificates.length) % certificates.length;
+    render();
+  }
+  function goNext(){
+    current = (current + 1) % certificates.length;
+    render();
+  }
+
+  // build dots
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    certificates.forEach((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "certificate-dot" + (i === 0 ? " is-active" : "");
+      dot.addEventListener("click", () => {
+        current = i;
+        render();
+      });
+      dotsWrap.appendChild(dot);
+    });
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", goPrev);
+  if (nextBtn) nextBtn.addEventListener("click", goNext);
+
+  // keyboard arrows
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") goPrev();
+    if (e.key === "ArrowRight") goNext();
+  });
+
+  render();
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.15/swiper-bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+</body>
+
+</html>

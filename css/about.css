@@ -1,0 +1,595 @@
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap');
+
+body {
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+                 sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;        /* stop sideways */
+  overscroll-behavior: none; /* reduce rubber-band bounce */
+}
+
+.nav-links a,
+.nav-icon {
+    font-family: "Playwrite GB S", cursive;
+}
+/* ================== ANIMATIONS ================== */
+@keyframes animate {
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes slideright {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes slideleft {
+  0% {
+    transform: translateX(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes slidetop {
+  0% {
+    transform: translatey(100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translatey(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes slidebottom {
+  0% {
+    transform: translatey(-100px);
+    opacity: 0;
+  }
+  100% {
+    transform: translatey(0px);
+    opacity: 1;
+  }
+}
+
+@keyframes zoomin {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================== GLOBAL ================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  height:100%;
+  overflow-x: hidden;
+    overscroll-behavior: none; /
+}
+
+body {
+  background: #2a293e;
+  color: #fff;
+}
+
+/* helpers */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -15px;
+  margin-right: -15px;
+}
+
+.padd-15 {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.btn {
+padding: 12px 28px;
+    display: inline-block;
+    background: aqua;
+    margin-right: 15px;
+    text-decoration: none;
+    border-radius: 40px;
+    box-shadow: 0 0 10px aqua;
+    font-size: 16px;
+    letter-spacing: 1px;
+    /* background-color: rgb(46 149 144); */
+    font-weight: 500;
+    animation: slidetop 1s 
+ease backwards;
+    animation-delay: 2s;
+}
+
+/* ================== NAVBAR ================== */
+
+.navbar_o {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  width: 100%;
+  background-color: rgb(46 149 144);
+}
+
+.company-name {
+  color: #fff;
+  font-size: 32px;
+  font-weight: bolder;
+  font-family: "Playwrite GB S", sans-serif;
+  margin-bottom: 0;
+  animation: slideright 1s ease backwards;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px;
+}
+
+.nav-links li {
+  margin-left: 12px;
+}
+
+.nav-links a {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 12px;
+  font-weight: bolder;
+  transition: 0.3s;
+  animation: slidetop 0.5s ease forwards;
+  animation-delay: calc(0.2s * var(--i));
+}
+
+.nav-links a:hover {
+  color: aqua;
+}
+
+.nav-links a.active {
+  color: aqua;
+  border-bottom: 4px solid cyan;
+}
+
+.bbb {
+  margin-right: 2px;
+}
+
+/* show toggler on dark background */
+.navbar-toggler {
+  border-color: #fff;
+}
+.navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* ================== ABOUT SECTION ================== */
+
+.aboutsection {
+  padding: 50px 15px 40px;
+}
+
+.aboutsection > .container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* section title */
+.section-title {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 24px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-size: 32px;
+  position: relative;
+  display: inline-block;
+}
+
+.section-title h2::before,
+.section-title h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  height: 4px;
+  background-color: aqua;
+  border-radius: 999px;
+}
+
+.section-title h2::before {
+  width: 60px;
+}
+.section-title h2::after {
+  width: 30px;
+  bottom: -15px;
+}
+
+/* about content wrapper */
+.about-content {
+  width: 100%;
+}
+
+/* top intro text */
+.about-text {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-bottom: 24px;
+}
+
+.about-text h3 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.about-text h3 span {
+  color: cyan;
+}
+
+.about-text p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: aliceblue;
+}
+
+/* ========== info + skills row ========== */
+
+.about-content > .row:nth-of-type(2) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+/* left: personal info */
+.aboutinfo {
+  flex: 1 1 320px;
+  max-width: 100%;
+}
+
+.aboutinfo .row {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 8px;
+}
+
+.info-item {
+  width: 100%;
+}
+
+.info-item p {
+  font-weight: 600;
+  font-size: 16px;
+  color: #5e98d7;
+}
+
+.info-item p span {
+  font-weight: 400;
+  margin-left: 4px;
+  color: #ffffff;
+}
+
+.about-buttons {
+    margin-top: 25px;
+    display: flex;
+    gap: 20px;          /* space between the two buttons */
+    flex-wrap: wrap;    /* so they stack nicely on very small screens */
+}
+
+.about-buttons .btn {
+    margin: 0;          /* use the .btn style from index without extra top margin */
+}
+
+/* right: skills */
+.skills {
+  flex: 1 1 320px;
+  max-width: 100%;
+  margin-top: 10px;
+}
+
+.skill-item {
+  flex: 0 0 100%;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+
+.skill-item h5 {
+  font-weight: 500;
+  font-size: 16px;
+  text-transform: capitalize;
+  color: white;
+  margin-bottom: 6px;
+}
+
+.progress {
+  height: 7px;
+  border-radius: 4px;
+  background-color: whitesmoke;
+  width: 100%;
+  max-width: 420px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-in {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 4px;
+  background-color: aqua;
+  animation: slideright 1s ease backwards;
+}
+
+.skill-percent {
+  position: absolute;
+  right: 8px;
+  color: white;
+  top: -22px;
+  font-weight: 400;
+  font-size: 13px;
+}
+
+/* ========== education + experience row ========== */
+
+.about-content > .row:nth-of-type(3) {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.education,
+.experience {
+  flex: 1 1 320px;
+  max-width: 100%;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+
+.timeline-box {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+.timeline {
+  padding: 20px 15px;
+  border-radius: 10px;
+  position: relative;
+  border-left: 2px solid cyan;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 40px;
+  padding-bottom: 25px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.circle-dot {
+  position: absolute;
+  left: -8px;
+  top: 4px;
+  height: 14px;
+  width: 14px;
+  border-radius: 50%;
+  background-color: aqua;
+}
+
+.timeline-date {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: rgb(184, 169, 169);
+}
+
+.timeline-title {
+  font-weight: 600;
+  font-size: 18px;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.timeline-text {
+  line-height: 1.6;
+  font-size: 15px;
+  text-align: justify;
+  color: white;
+}
+
+/* ================== FOOTER ================== */
+
+footer {
+  background-color: #2c3e50;
+  color: white;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.footer-center h2 {
+  margin-left: 20px;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.footer-center p {
+  margin-left: 20px;
+  font-size: 16px;
+}
+
+.footer-nav ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.footer-nav ul li {
+  display: inline;
+  margin: 0 15px;
+}
+
+.footer-nav ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.footer-nav ul li a:hover {
+  color: #3498db;
+}
+
+.social-links {
+  text-align: end;
+  margin-bottom: 0px;
+}
+
+.social-links a {
+  color: white;
+  margin: 0 12px;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.social-links a:hover {
+  color: #3498db;
+}
+
+/* ================== RESPONSIVE ================== */
+
+@media screen and (max-width: 1408px) {
+  .nav-links {
+    justify-content: flex-start;
+  }
+}
+
+/* tablets */
+@media only screen and (max-width: 1024px) {
+  .aboutinfo .row {
+    grid-template-columns: 1fr;
+  }
+
+  .education,
+  .experience {
+    flex: 1 1 100%;
+  }
+}
+
+/* portrait tablets + large phones */
+@media only screen and (max-width: 768px) {
+  .section-title h2 {
+    font-size: 28px;
+  }
+
+  .about-text h3 {
+    font-size: 22px;
+  }
+
+  .about-text p {
+    font-size: 15px;
+  }
+
+  .about-content > .row:nth-of-type(2),
+  .about-content > .row:nth-of-type(3) {
+    flex-direction: column;
+  }
+
+  .skills,
+  .aboutinfo,
+  .education,
+  .experience {
+    flex: 1 1 100%;
+  }
+
+  .progress {
+    max-width: 100%;
+  }
+
+  .timeline {
+    border-left-width: 2px;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-nav ul li {
+    display: block;
+    margin: 4px 0;
+  }
+
+  .social-links {
+    text-align: left;
+    margin-top: 10px;
+  }
+}
+
+/* small phones */
+@media only screen and (max-width: 480px) {
+  .company-name {
+    font-size: 26px;
+  }
+
+  .btn {
+    padding: 9px 20px;
+    font-size: 14px;
+  }
+
+  .timeline-title {
+    font-size: 16px;
+  }
+
+  .timeline-text {
+    font-size: 14px;
+  }
+}
