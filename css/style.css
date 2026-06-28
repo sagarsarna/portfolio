@@ -39,15 +39,10 @@ html,
 /* ======================= NAVBAR ======================= */
 
 .navbar_o {
-  /* REMOVE: width: 100vw; */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  width: 100%;
   background-color: rgb(46 149 144);
-  padding: 12px 20px;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  width: 100%;   
-  /* font-family: "    "; */
-  /* ✅ safe */
 }
 
 .home,

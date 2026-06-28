@@ -593,3 +593,54 @@ footer {
     font-size: 14px;
   }
 }
+
+
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap');
+
+@keyframes slideright {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slidetop {
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* Mobile navbar */
+@media (max-width: 992px) {
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .company-name {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .company-name {
+    font-size: 28px;
+  }
+
+  .nav-links a,
+  .nav-icon {
+    font-size: 15px;
+  }
+}

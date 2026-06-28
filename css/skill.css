@@ -372,3 +372,126 @@ footer {
 .footer-nav ul li a:hover {
   color: #3498db;
 }
+
+@import url('https://fonts.googleapis.com/css2?family=Playwrite+GB+S:ital,wght@0,100..400;1,100..400&display=swap');
+
+@keyframes slideright {
+  0% {
+    transform: translateX(-100px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slidetop {
+  0% {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* SAME NAVBAR FOR ALL PAGES */
+.navbar_o {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  width: 100%;
+  background-color: rgb(46 149 144);
+}
+
+.company-name {
+  color: #fff;
+  font-size: 36px;
+  font-weight: bolder;
+  margin-bottom: 8px;
+  animation: slideright 1s ease backwards;
+  font-family: "Playwrite GB S", cursive;
+}
+
+.navbar-brand {
+  padding: 0;
+  margin: 0;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-collapse {
+  justify-content: flex-end;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 2px;
+}
+
+.nav-links li {
+  margin-left: 12px;
+}
+
+.nav-links a,
+.nav-icon {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: bolder;
+  font-family: "Playwrite GB S", cursive;
+  transition: 0.3s;
+  animation: slidetop 0.5s ease forwards;
+  animation-delay: calc(.15s * var(--i));
+}
+
+.nav-links a:hover {
+  color: aqua;
+}
+
+.nav-links a.active {
+  color: aqua;
+  border-bottom: 3px solid cyan;
+  border-radius: 0;
+}
+
+.bbb {
+  margin-right: 4px;
+}
+
+/* Mobile navbar */
+@media (max-width: 992px) {
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .company-name {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .company-name {
+    font-size: 28px;
+  }
+
+  .nav-links a,
+  .nav-icon {
+    font-size: 15px;
+  }
+}
